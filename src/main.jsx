@@ -167,14 +167,14 @@ function App(){
    <div className="eyebrow">EDUCATION</div>
    <h2 id="education-title">Where the <span>journey</span> starts<span>.</span></h2>
    <ol className="education-list">
-     {education.map(({level,institution,location,years,score,unit,certificate},index) => (
+     {education.map(({level,institution,location,years,score,unit,highlight,certificate},index) => (
        <li key={institution}>
          <div className="education-level">
            <span aria-hidden="true">{String(index + 1).padStart(2,"0")}</span>
            {level}{years && <small>{years}</small>}
          </div>
-         {score ? <>
-           <div className="education-highlight">{score}{unit && <small>{unit}</small>}</div>
+         {(score || highlight) ? <>
+           <div className="education-highlight">{score || highlight}{unit && <small>{unit}</small>}</div>
            <h3>{institution}</h3>
          </> : <h3 className="education-highlight">{institution}</h3>}
          <p>{location}</p>

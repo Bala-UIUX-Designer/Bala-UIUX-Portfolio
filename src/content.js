@@ -14,7 +14,7 @@ export const profile = {
 export const education = [
   { level: "HSC", years: "2020–2021", score: "82%", institution: "Annai Velankanni Matric Higher Secondary School", location: "Batlagundu, Tamil Nadu" },
   { level: "B.E. CSE", years: "2021–2025", score: "8.2", unit: "/10 CGPA", institution: "SBM College of Engineering and Technology", location: "Dindigul, Tamil Nadu" },
-  { level: "UI/UX Designer", institution: "Login 360 Software Training Institute", years: "3 months · Aug 14, 2026 – Nov 28, 2026", location: "Chennai, Tamil Nadu",
+  { level: "UI/UX Designer", highlight: "Login 360", institution: "Software Training Institute", years: "14 Aug 2026 - 28 Nov 2026", location: "Chennai, Tamil Nadu",
     certificate: loginCertificate }
 ];
 export const projects = [
