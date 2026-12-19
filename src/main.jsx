@@ -178,7 +178,7 @@ function App(){
            <h3>{institution}</h3>
          </> : <h3 className="education-highlight">{institution}</h3>}
          <p>{location}</p>
-         {certificate && <a className="button certificate" href={certificate} download="Bala-Login-360-UI-UX.pdf">
+         {certificate && <a className="button certificate" href={certificate} download="Bala.UIUX.Certificate.pdf">
            <Icon name="download"/> Download Certificate
          </a>}
          {certificate === null && <button className="button certificate" disabled>
