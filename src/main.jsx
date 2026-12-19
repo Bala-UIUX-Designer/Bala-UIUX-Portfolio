@@ -116,7 +116,7 @@ function ToolRow({title, items}) {
     </div>
   )
 }
-const Icon=({name,...props})=>{const paths={sun:"M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",moon:"M20.7 15.7A9 9 0 0 1 8.3 3.3 9 9 0 1 0 20.7 15.7Z",menu:"M4 7h16M4 12h16M4 17h16",close:"M6 6l12 12M18 6 6 18",download:"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",check:"m5 12 4 4L19 6",copy:"M8 8h12v12H8zM4 16V4h12",globe:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z"};return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d={paths[name]}/></svg>};
+const Icon=({name,...props})=>{const paths={eye:"M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",sun:"M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8L17 7M7 17l-1.4 1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",moon:"M20.7 15.7A9 9 0 0 1 8.3 3.3 9 9 0 1 0 20.7 15.7Z",menu:"M4 7h16M4 12h16M4 17h16",close:"M6 6l12 12M18 6 6 18",download:"M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4",check:"m5 12 4 4L19 6",copy:"M8 8h12v12H8zM4 16V4h12",globe:"M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20Z"};return <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}><path d={paths[name]}/></svg>};
 function Preview({project}) {
  const {theme,name}=project;
  if(theme==="poppy") return <div className="art poppy"><div className="poppy-pack"><span>poppy<span className="poppy-dot">.</span></span><small>shoppee</small></div><div className="poppy-card">A little<br/>more joy.<span>poppy shoppee</span></div></div>;
@@ -160,7 +160,7 @@ function App(){
    <h3>Inspired Quote</h3>
    <blockquote>&ldquo;Design is not just what it looks like and feels like. Design is how it works.&rdquo;</blockquote>
    <figcaption>&ndash; Steve Jobs</figcaption>
- </figure></div><div className="about-copy"><div className="eyebrow">ABOUT ME</div><h2>An <span>engineer</span> by education.<br/>A designer by <span>passion.</span></h2><p>I’m a Computer Science engineering graduate and product designer with a passion for solving real-world problems through design. I enjoy the entire process, from exploring the problem to crafting and prototyping an experience.</p><p>My work spans UI/UX, visual identity, motion and frontend development.</p><ToolRow title="Tools" items={toolGroups[0][1]}/><a className="button secondary" href={profile.resume} download><Icon name="download"/> Download profile</a></div></div>
+ </figure></div><div className="about-copy"><div className="eyebrow">ABOUT ME</div><h2>An <span>engineer</span> by education.<br/>A designer by <span>passion.</span></h2><p>I’m a Computer Science engineering graduate and product designer with a passion for solving real-world problems through design. I enjoy the entire process, from exploring the problem to crafting and prototyping an experience.</p><p>My work spans UI/UX, visual identity, motion and frontend development.</p><ToolRow title="Tools" items={toolGroups[0][1]}/></div></div>
    <MoreAbout/>
  </section>
  <section id="education" className="education section shell" aria-labelledby="education-title">
@@ -178,10 +178,7 @@ function App(){
            <h3>{institution}</h3>
          </> : <h3 className="education-highlight">{institution}</h3>}
          <p>{location}</p>
-         {certificate && <CertificateDownload url={certificate}/>}
-         {certificate === null && <button className="button certificate" disabled>
-           <Icon name="download"/> Download Certificate
-         </button>}
+         {certificate && <CertificateViewer url={certificate}/>}
        </li>
      ))}
    </ol>
@@ -213,35 +210,23 @@ function App(){
 createRoot(document.getElementById("root")).render(<App/>);
 
 
-function CertificateDownload({url}) {
-  const [busy,setBusy]=useState(false);
-  const [failed,setFailed]=useState(false);
-  async function download(){
-    setBusy(true);
-    setFailed(false);
-    try {
-      const response=await fetch(url);
-      if (!response.ok) throw new Error("Certificate unavailable");
-      const file=await response.blob();
-      if (await file.slice(0,5).text() !== "%PDF-") throw new Error("Expected PDF");
-      const link=document.createElement("a");
-      link.href=URL.createObjectURL(file.slice(0,file.size,"application/pdf"));
-      link.download="Bala.UIUX.Certificate.pdf";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      setTimeout(()=>URL.revokeObjectURL(link.href),60000);
-    } catch {
-      setFailed(true);
-    } finally {
-      setBusy(false);
-    }
-  }
+function CertificateViewer({url}) {
+  const dialog=useRef(null);
+  const [visible,setVisible]=useState(false);
   return <>
-    <button type="button" className="button certificate" disabled={busy} onClick={download}>
-      <Icon name="download"/> {busy?"Downloading?":"Download Certificate"}
+    <button type="button" className="button certificate" aria-haspopup="dialog"
+      onClick={()=>{setVisible(true);dialog.current.showModal()}}>
+      <Icon name="eye"/> View Certificate
     </button>
-    {failed && <span role="alert">Certificate unavailable. Please try again.</span>}
+    <dialog className="modal certificate-popup" ref={dialog} aria-label="Login 360 Certificate"
+      onClose={()=>setVisible(false)} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+      <div className="certificate-bar">
+        <strong>Login 360 Certificate</strong>
+        <button className="icon-btn" type="button" aria-label="Close certificate" onClick={()=>dialog.current.close()}>
+          <Icon name="close"/>
+        </button>
+      </div>
+      {visible && <img src={url} alt="Bala Subramani G ? Login 360 UI/UX Designer certificate"/>}
+    </dialog>
   </>;
 }
-

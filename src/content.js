@@ -1,4 +1,4 @@
-import loginCertificate from "./assets/login-360-certificate.pdf?url";
+import loginCertificate from "./assets/login-360-preview.jpg";
 // Edit this file to personalize the site with your final case studies and contact links.
 export const profile = {
   name: "Bala Subramani G",

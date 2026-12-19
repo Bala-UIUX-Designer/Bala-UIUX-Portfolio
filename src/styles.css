@@ -305,3 +305,8 @@
 .contact-graphic div:nth-child(3) {width:44%;border-color:var(--accent);opacity:.6}
 .contact-graphic span {font-size:65px;line-height:1;color:var(--accent);animation:rotate 25s linear infinite}
 @media(max-width:760px) {.contact-graphic {display:none}}
+
+.modal.certificate-popup {width:min(92vw, 59dvh);max-height:96dvh;margin:auto;overflow:auto}
+.certificate-bar {display:flex;align-items:center;justify-content:space-between;padding:8px 14px;gap:10px}
+.certificate-popup img {display:block;width:100%;height:auto}
+body:has(.certificate-popup[open]) {overflow:hidden}
