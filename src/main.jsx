@@ -178,9 +178,7 @@ function App(){
            <h3>{institution}</h3>
          </> : <h3 className="education-highlight">{institution}</h3>}
          <p>{location}</p>
-         {certificate && <a className="button certificate" href={certificate} download="Bala.UIUX.Certificate.pdf">
-           <Icon name="download"/> Download Certificate
-         </a>}
+         {certificate && <CertificateDownload url={certificate}/>}
          {certificate === null && <button className="button certificate" disabled>
            <Icon name="download"/> Download Certificate
          </button>}
@@ -213,3 +211,37 @@ function App(){
  </>
 }
 createRoot(document.getElementById("root")).render(<App/>);
+
+
+function CertificateDownload({url}) {
+  const [busy,setBusy]=useState(false);
+  const [failed,setFailed]=useState(false);
+  async function download(){
+    setBusy(true);
+    setFailed(false);
+    try {
+      const response=await fetch(url);
+      if (!response.ok) throw new Error("Certificate unavailable");
+      const file=await response.blob();
+      if (await file.slice(0,5).text() !== "%PDF-") throw new Error("Expected PDF");
+      const link=document.createElement("a");
+      link.href=URL.createObjectURL(file.slice(0,file.size,"application/pdf"));
+      link.download="Bala.UIUX.Certificate.pdf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <>
+    <button type="button" className="button certificate" disabled={busy} onClick={download}>
+      <Icon name="download"/> {busy?"Downloading?":"Download Certificate"}
+    </button>
+    {failed && <span role="alert">Certificate unavailable. Please try again.</span>}
+  </>;
+}
+
