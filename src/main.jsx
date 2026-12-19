@@ -145,7 +145,10 @@ function App(){
  const [theme,setTheme]=useState(()=>localStorage.getItem("portfolio-theme")||"dark"),[filter,setFilter]=useState("All"),[active,setActive]=useState(null),[mobileMenu,setMobileMenu]=useState(false),[contact,setContact]=useState(false),[copied,setCopied]=useState(false);
  const [message,setMessage]=useState({name:"",email:"",body:""});
  const modal=useRef(null);
- useEffect(()=>{document.documentElement.dataset.theme=theme;localStorage.setItem("portfolio-theme",theme)},[theme]);
+ useEffect(()=>{
+   document.documentElement.dataset.theme=theme;
+   document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+   localStorage.setItem("portfolio-theme",theme)},[theme]);
  useEffect(()=>{if(active||contact){modal.current?.showModal();document.body.style.overflow="hidden"}else{modal.current?.close();document.body.style.overflow=""}return()=>{document.body.style.overflow=""}},[active,contact]);
  function close(){setActive(null);setContact(false);setCopied(false)}
  const filtered=filter==="All"?projects:projects.filter(p=>p.category===filter)
