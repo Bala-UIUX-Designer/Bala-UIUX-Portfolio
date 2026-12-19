@@ -9,6 +9,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/balauiuxdesign",
   behance: "https://www.behance.net/balauiuxdesigner",
   dribbble: "https://dribbble.com/bala-subramani",
+  github: "https://github.com/Bala-UIUX-Designer",
   resume: "/assets/Bala-Subramani-G-Resume.pdf"
 };
 export const education = [

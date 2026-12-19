@@ -3,7 +3,7 @@ import React,{useEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import {profile,projects,categories,education} from "./content";
 import "./styles.css";
-import {siWhatsapp, siLinkedin, siBehance, siDribbble, siMiro, siOpenai, siAdobephotoshop, siAdobeillustrator, siHtml5, siCss3, siJavascript, siReact} from "simple-icons";
+import {siWhatsapp, siLinkedin, siBehance, siDribbble, siGithub, siMiro, siOpenai, siAdobephotoshop, siAdobeillustrator, siHtml5, siCss3, siJavascript, siReact} from "simple-icons";
 
 function ContactIcons({openForm}) {
   const number = profile.whatsapp.replace(/\D/g, "")
@@ -12,7 +12,8 @@ function ContactIcons({openForm}) {
     ["WhatsApp", number && "https://wa.me/" + number, siWhatsapp],
     ["LinkedIn", profile.linkedin, siLinkedin],
     ["Behance", profile.behance, siBehance],
-    ["Dribbble", profile.dribbble, siDribbble]
+    ["Dribbble", profile.dribbble, siDribbble],
+    ["GitHub", profile.github, siGithub]
   ]
   return <div className="contact-icons" role="group" aria-label="Contact and social profiles">
     {channels.map(([name, href, icon]) => {
