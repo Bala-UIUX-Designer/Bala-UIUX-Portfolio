@@ -4,11 +4,11 @@ export const profile = {
   name: "Bala Subramani G",
   role: "Product & UI/UX Designer",
   location: "Tamil Nadu, India",
-  email: "", // add your professional email before publishing publicly
-  whatsapp: "", // International number including country code
-  linkedin: "",
-  behance: "",
-  dribbble: "",
+  email: "balauiux07@gmail.com",
+  whatsapp: "918754769830", // International number including country code
+  linkedin: "https://www.linkedin.com/in/balauiuxdesign",
+  behance: "https://www.behance.net/balauiuxdesigner",
+  dribbble: "https://dribbble.com/bala-subramani",
   resume: "/assets/Bala-Subramani-G-Resume.pdf"
 };
 export const education = [
