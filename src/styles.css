@@ -278,6 +278,16 @@
 .brand-role {display:block;margin-top:2px;font:500 12px/1.2 var(--body);letter-spacing:.02em;color:var(--sub)}
 
 .more-intro em span {color:var(--accent)}
+[data-theme="light"] {
+  --highlight:#a12b54;
+}
+[data-theme="light"] :is(h1 em,.more-intro em span,.education-list li:first-child .education-highlight) {
+  color:var(--highlight);
+}
+[data-theme="light"] ::selection {
+  background:var(--highlight);
+  color:#fff;
+}
 .designer-card {
   container-type:inline-size;
   width:100%;
@@ -379,7 +389,7 @@ body:has(.certificate-popup[open]) {overflow:hidden}
 }
 .editor-bar {background:var(--surface2)}
 .status-dot {background:var(--teal);box-shadow:0 0 0 5px #15877f22}
-.discipline-bar {background:var(--dark);--ink:var(--cream);--warm:var(--orange)}
+.discipline-bar {background:var(--plum);--ink:var(--cream);--warm:var(--orange)}
 .contact-card {
   --bg:var(--plum-dark);
   --surface:var(--plum-dark);
@@ -398,5 +408,6 @@ body:has(.certificate-popup[open]) {overflow:hidden}
 .nav-cta {background:var(--accent);color:var(--accent-ink)}
 .nav-cta:hover {background:var(--ink);color:var(--bg)}
 .contact-card {
+  color:var(--ink);
   background:radial-gradient(circle at 80% 50%,var(--surface2),var(--surface) 62%);
 }
