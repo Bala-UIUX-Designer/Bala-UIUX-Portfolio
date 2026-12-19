@@ -10,15 +10,11 @@ export const profile = {
   dribbble: "",
   resume: "/assets/Bala-Subramani-G-Resume.pdf"
 };
-// Add the certificate at src/assets/login-360-certificate.pdf to enable downloads.
-const certificates = import.meta.glob("./assets/login-360-certificate.pdf", {
-  eager: true, query: "?url", import: "default"
-});
 export const education = [
   { level: "HSC", years: "2020–2021", score: "82%", institution: "Annai Velankanni Matric Higher Secondary School", location: "Batlagundu, Tamil Nadu" },
   { level: "B.E. CSE", years: "2021–2025", score: "8.2", unit: "/10 CGPA", institution: "SBM College of Engineering and Technology", location: "Dindigul, Tamil Nadu" },
   { level: "UI/UX Designer", institution: "Login 360", location: "Chennai, Tamil Nadu",
-    certificate: certificates["./assets/login-360-certificate.pdf"] ?? null }
+    certificate: import.meta.env.BASE_URL + "Bala.UIUX.Certificate.pdf" }
 ];
 export const projects = [
   {id:"aegis", name:"Aegis", category:"UI/UX", type:"Crisis response · Concept", theme:"aegis", desc:"A digital twin that makes emergency information easier to understand.", challenge:"During floods and fires, fragmented information can make it difficult for response teams to understand a changing situation.", approach:"Explore a unified crisis-response interface combining sensor data, location intelligence, drone imagery and a what-if flood scenario.", highlights:["Real-time incident overview","Location and sensor visualization","What-if flood scenario"], tools:"Figma · Research · Interaction design", featured:true},
